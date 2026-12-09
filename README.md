@@ -32,16 +32,16 @@ Delete and update rules are chosen per relationship: `CASCADE` for dependent row
 
 | File | Description |
 |---|---|
-| `CS306_phase2.sql` | Database creation script (schema only) |
-| `Group41_phase2_Reports.docx` | Phase 2 report |
-| `Project Phase 2 (1).pdf` | Phase 2 project description |
+| `schema.sql` | Database creation script (schema only) |
+| `docs/CS306_Phase2_Report_Group41.docx` | Phase 2 report |
+| `docs/CS306_Phase2_Project_Description.pdf` | Phase 2 project description |
 
 ## How to run
 
 Requires MySQL 8.0 or newer.
 
 ```bash
-mysql -u <user> -p < CS306_phase2.sql
+mysql -u <user> -p < schema.sql
 ```
 
 This creates the `mini_erp_db` database and all 13 tables. In MySQL Workbench, open the file and run it with the lightning-bolt button.
