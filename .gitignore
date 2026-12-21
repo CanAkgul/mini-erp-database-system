@@ -1,0 +1,6 @@
+# Local secrets: copy part3/.env.example to part3/.env and never commit it
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/

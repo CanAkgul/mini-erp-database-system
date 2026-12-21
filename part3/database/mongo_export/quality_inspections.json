@@ -1,0 +1,368 @@
+[{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc01"
+	},
+	"work_order_id": 1001,
+	"product_name": "Steel Office Chair",
+	"line_name": "Line A - Metal Works",
+	"inspector": "Deniz Koc",
+	"inspected_at": {
+		"$date": "2026-11-02T11:00:00Z"
+	},
+	"sample_size": 50,
+	"passed_units": 48,
+	"pass_rate": 96.0,
+	"result": "Pass",
+	"defects": [
+		{
+			"type": "Scratch",
+			"count": 2,
+			"severity": "Low"
+		}
+	],
+	"rework_required": false,
+	"tags": [
+		"final",
+		"chairs"
+	],
+	"notes": "Minor scratches on 2 armrests, polished on site.",
+	"created_at": {
+		"$date": "2026-11-02T11:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-02T11:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc02"
+	},
+	"work_order_id": 1001,
+	"product_name": "Steel Office Chair",
+	"line_name": "Line A - Metal Works",
+	"inspector": "Selin Yildiz",
+	"inspected_at": {
+		"$date": "2026-11-02T16:00:00Z"
+	},
+	"sample_size": 30,
+	"passed_units": 26,
+	"pass_rate": 86.7,
+	"result": "Conditional",
+	"defects": [
+		{
+			"type": "Loose Screw",
+			"count": 3,
+			"severity": "Medium"
+		},
+		{
+			"type": "Scratch",
+			"count": 1,
+			"severity": "Low"
+		}
+	],
+	"rework_required": true,
+	"tags": [
+		"in-process",
+		"chairs"
+	],
+	"notes": "Screw torque on base too low after foam shortage stop.",
+	"created_at": {
+		"$date": "2026-11-02T16:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-02T16:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc03"
+	},
+	"work_order_id": 1002,
+	"product_name": "Oak Dining Table",
+	"line_name": "Line B - Woodshop",
+	"inspector": "Deniz Koc",
+	"inspected_at": {
+		"$date": "2026-11-03T14:00:00Z"
+	},
+	"sample_size": 20,
+	"passed_units": 20,
+	"pass_rate": 100.0,
+	"result": "Pass",
+	"defects": [],
+	"rework_required": false,
+	"tags": [
+		"final",
+		"wood"
+	],
+	"notes": "All tables within tolerance.",
+	"created_at": {
+		"$date": "2026-11-03T14:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-03T14:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc04"
+	},
+	"work_order_id": 1003,
+	"product_name": "Aluminium Bike Frame",
+	"line_name": "Line A - Metal Works",
+	"inspector": "Selin Yildiz",
+	"inspected_at": {
+		"$date": "2026-11-05T10:00:00Z"
+	},
+	"sample_size": 40,
+	"passed_units": 31,
+	"pass_rate": 77.5,
+	"result": "Fail",
+	"defects": [
+		{
+			"type": "Weld Crack",
+			"count": 6,
+			"severity": "High"
+		},
+		{
+			"type": "Wrong Dimension",
+			"count": 3,
+			"severity": "Medium"
+		}
+	],
+	"rework_required": true,
+	"tags": [
+		"welding",
+		"critical"
+	],
+	"notes": "Weld cracks on head tube. Batch quarantined, welder re-calibration requested.",
+	"created_at": {
+		"$date": "2026-11-05T10:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-05T10:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc05"
+	},
+	"work_order_id": 1004,
+	"product_name": "Kids Scooter",
+	"line_name": "Line C - Assembly",
+	"inspector": "Deniz Koc",
+	"inspected_at": {
+		"$date": "2026-11-10T15:00:00Z"
+	},
+	"sample_size": 60,
+	"passed_units": 57,
+	"pass_rate": 95.0,
+	"result": "Pass",
+	"defects": [
+		{
+			"type": "Missing Part",
+			"count": 1,
+			"severity": "Medium"
+		},
+		{
+			"type": "Scratch",
+			"count": 2,
+			"severity": "Low"
+		}
+	],
+	"rework_required": false,
+	"tags": [
+		"final"
+	],
+	"notes": "One scooter missing brake cap, fixed before packing.",
+	"created_at": {
+		"$date": "2026-11-10T15:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-10T15:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc06"
+	},
+	"work_order_id": 1006,
+	"product_name": "Industrial Shelf Unit",
+	"line_name": "Line A - Metal Works",
+	"inspector": "Selin Yildiz",
+	"inspected_at": {
+		"$date": "2026-11-20T09:00:00Z"
+	},
+	"sample_size": 40,
+	"passed_units": 34,
+	"pass_rate": 85.0,
+	"result": "Conditional",
+	"defects": [
+		{
+			"type": "Dent",
+			"count": 4,
+			"severity": "Medium"
+		},
+		{
+			"type": "Misalignment",
+			"count": 2,
+			"severity": "Low"
+		}
+	],
+	"rework_required": true,
+	"tags": [
+		"in-process",
+		"after-power-outage"
+	],
+	"notes": "Dents caused by press restart after power outage.",
+	"created_at": {
+		"$date": "2026-11-20T09:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-20T09:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc07"
+	},
+	"work_order_id": 1007,
+	"product_name": "Tool Cabinet",
+	"line_name": "Line D - Painting",
+	"inspector": "Selin Yildiz",
+	"inspected_at": {
+		"$date": "2026-11-24T12:00:00Z"
+	},
+	"sample_size": 35,
+	"passed_units": 27,
+	"pass_rate": 77.1,
+	"result": "Fail",
+	"defects": [
+		{
+			"type": "Color Mismatch",
+			"count": 5,
+			"severity": "High"
+		},
+		{
+			"type": "Paint Bubble",
+			"count": 3,
+			"severity": "Medium"
+		}
+	],
+	"rework_required": true,
+	"tags": [
+		"painting",
+		"critical"
+	],
+	"notes": "Wrong RAL shade after line purge. Repaint required.",
+	"created_at": {
+		"$date": "2026-11-24T12:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-24T12:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc08"
+	},
+	"work_order_id": 1007,
+	"product_name": "Tool Cabinet",
+	"line_name": "Line D - Painting",
+	"inspector": "Deniz Koc",
+	"inspected_at": {
+		"$date": "2026-11-25T10:00:00Z"
+	},
+	"sample_size": 35,
+	"passed_units": 33,
+	"pass_rate": 94.3,
+	"result": "Pass",
+	"defects": [
+		{
+			"type": "Paint Bubble",
+			"count": 2,
+			"severity": "Low"
+		}
+	],
+	"rework_required": false,
+	"tags": [
+		"painting",
+		"re-inspection"
+	],
+	"notes": "Re-inspection after repaint: acceptable.",
+	"created_at": {
+		"$date": "2026-11-25T10:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-11-25T10:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc09"
+	},
+	"work_order_id": 1008,
+	"product_name": "Oak Dining Table",
+	"line_name": "Line B - Woodshop",
+	"inspector": "Deniz Koc",
+	"inspected_at": {
+		"$date": "2026-12-02T13:00:00Z"
+	},
+	"sample_size": 15,
+	"passed_units": 14,
+	"pass_rate": 93.3,
+	"result": "Pass",
+	"defects": [
+		{
+			"type": "Scratch",
+			"count": 1,
+			"severity": "Low"
+		}
+	],
+	"rework_required": false,
+	"tags": [
+		"in-process",
+		"wood"
+	],
+	"notes": "Surface finish good.",
+	"created_at": {
+		"$date": "2026-12-02T13:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-12-02T13:00:00Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b1dcd0fa39d1f39e884bc0a"
+	},
+	"work_order_id": 1006,
+	"product_name": "Industrial Shelf Unit",
+	"line_name": "Line A - Metal Works",
+	"inspector": "Deniz Koc",
+	"inspected_at": {
+		"$date": "2026-12-06T15:00:00Z"
+	},
+	"sample_size": 50,
+	"passed_units": 47,
+	"pass_rate": 94.0,
+	"result": "Pass",
+	"defects": [
+		{
+			"type": "Loose Screw",
+			"count": 3,
+			"severity": "Low"
+		}
+	],
+	"rework_required": false,
+	"tags": [
+		"final"
+	],
+	"notes": "Screws re-tightened at packing station.",
+	"created_at": {
+		"$date": "2026-12-06T15:00:00Z"
+	},
+	"updated_at": {
+		"$date": "2026-12-06T15:00:00Z"
+	}
+}]
+

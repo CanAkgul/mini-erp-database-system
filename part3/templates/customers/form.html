@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New' if is_new else 'Edit' }} customer{% endblock %}
+{% block crumb %}<a href="{{ url_for('customers.list_customers') }}">Customers</a> / {{ 'New' if is_new else customer.customer_id }}{% endblock %}
+{% block heading %}{{ 'New customer' if is_new else 'Edit customer' }}{% endblock %}
+{% block content %}
+<div class="card panel form-panel">
+<form method="post" class="needs-validation" novalidate>
+  <div class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label">Customer ID</label>
+      <input type="number" class="form-control" name="customer_id" value="{{ customer.customer_id }}" min="1" required {% if not is_new %}disabled{% endif %}>
+      <div class="invalid-feedback">Enter a positive ID.</div>
+    </div>
+    <div class="col-md-9">
+      <label class="form-label">Company name</label>
+      <input class="form-control" name="company_name" value="{{ customer.company_name }}" minlength="2" maxlength="150" required>
+      <div class="invalid-feedback">Company name must be 2–150 characters.</div>
+    </div>
+    <div class="col-md-8">
+      <label class="form-label">Address</label>
+      <input class="form-control" name="address" value="{{ customer.address }}" minlength="5" maxlength="255" required>
+      <div class="invalid-feedback">Address must be 5–255 characters.</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Phone number</label>
+      <input class="form-control" name="phone_number" value="{{ customer.phone_number }}" placeholder="+90 212 444 0000"
+             pattern="\+?[0-9][0-9 \(\)\-]{6,24}" maxlength="30" required>
+      <div class="invalid-feedback">Use digits, spaces, +, - or parentheses (min 7 chars).</div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn-light" href="{{ url_for('customers.list_customers') }}">Cancel</a>
+    <button class="btn btn-primary"><i class="bi bi-check-lg"></i> {{ 'Create customer' if is_new else 'Save changes' }}</button>
+  </div>
+</form>
+</div>
+{% endblock %}

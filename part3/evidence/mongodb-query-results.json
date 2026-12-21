@@ -1,0 +1,149 @@
+[
+  {
+    "step": "Retrieve",
+    "query": "quality_inspections.count_documents({})",
+    "result": 10
+  },
+  {
+    "step": "Insert",
+    "query": "quality_inspections.find_one({'_id': ObjectId('6b27c2acefd6cb5a8a262fcb')})",
+    "result": {
+      "_id": {
+        "$oid": "6b27c2acefd6cb5a8a262fcb"
+      },
+      "work_order_id": 1015,
+      "product_name": "Steel Office Chair",
+      "line_name": "Line A - Metal Works",
+      "inspector": "QA Demo e1b71094",
+      "inspected_at": {
+        "$date": "2026-12-20T14:56:00Z"
+      },
+      "sample_size": 20,
+      "passed_units": 18,
+      "pass_rate": 90.0,
+      "result": "Conditional",
+      "defects": [
+        {
+          "type": "Scratch",
+          "count": 2,
+          "severity": "Low"
+        }
+      ],
+      "rework_required": true,
+      "tags": [
+        "demo",
+        "test"
+      ],
+      "notes": "Created via the actual browser form.",
+      "created_at": {
+        "$date": "2026-12-20T14:57:32.336Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-20T14:57:32.336Z"
+      }
+    }
+  },
+  {
+    "step": "Search and filter",
+    "query": "quality_inspections.find({'inspector': 'QA Demo e1b71094', 'result': 'Conditional', 'defects.type': 'Scratch'})",
+    "result": [
+      {
+        "_id": {
+          "$oid": "6b27c2acefd6cb5a8a262fcb"
+        },
+        "work_order_id": 1015,
+        "product_name": "Steel Office Chair",
+        "line_name": "Line A - Metal Works",
+        "inspector": "QA Demo e1b71094",
+        "inspected_at": {
+          "$date": "2026-12-20T14:56:00Z"
+        },
+        "sample_size": 20,
+        "passed_units": 18,
+        "pass_rate": 90.0,
+        "result": "Conditional",
+        "defects": [
+          {
+            "type": "Scratch",
+            "count": 2,
+            "severity": "Low"
+          }
+        ],
+        "rework_required": true,
+        "tags": [
+          "demo",
+          "test"
+        ],
+        "notes": "Created via the actual browser form.",
+        "created_at": {
+          "$date": "2026-12-20T14:57:32.336Z"
+        },
+        "updated_at": {
+          "$date": "2026-12-20T14:57:32.336Z"
+        }
+      }
+    ]
+  },
+  {
+    "step": "Update",
+    "query": "quality_inspections.find_one({'_id': ObjectId('6b27c2acefd6cb5a8a262fcb')})",
+    "result": {
+      "_id": {
+        "$oid": "6b27c2acefd6cb5a8a262fcb"
+      },
+      "work_order_id": 1015,
+      "product_name": "Steel Office Chair",
+      "line_name": "Line A - Metal Works",
+      "inspector": "QA Demo e1b71094",
+      "inspected_at": {
+        "$date": "2026-12-20T14:56:00Z"
+      },
+      "sample_size": 20,
+      "passed_units": 19,
+      "pass_rate": 95.0,
+      "result": "Conditional",
+      "defects": [
+        {
+          "type": "Scratch",
+          "count": 1,
+          "severity": "Low"
+        }
+      ],
+      "rework_required": true,
+      "tags": [
+        "demo",
+        "test"
+      ],
+      "notes": "Updated via the browser; pass rate now 95%.",
+      "created_at": {
+        "$date": "2026-12-20T14:57:32.336Z"
+      },
+      "updated_at": {
+        "$date": "2026-12-20T14:57:32.920Z"
+      }
+    }
+  },
+  {
+    "step": "Invalid input rejected",
+    "query": "quality_inspections.find_one({'_id': ObjectId('6b27c2acefd6cb5a8a262fcb')})",
+    "result": {
+      "passed_units": 19,
+      "sample_size": 20,
+      "pass_rate": 95.0,
+      "backend_http_status": 400
+    }
+  },
+  {
+    "step": "Delete",
+    "query": "quality_inspections.count_documents({'_id': ObjectId('6b27c2acefd6cb5a8a262fcb')})",
+    "result": 0
+  },
+  {
+    "step": "Empty collection remains empty",
+    "query": "seed(temp) after deleting all documents",
+    "result": {
+      "inserted": 0,
+      "remaining": 0
+    }
+  }
+]

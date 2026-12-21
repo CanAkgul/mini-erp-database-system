@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block heading %}Error {{ code }}{% endblock %}
+{% block content %}
+<div class="card panel p-5 text-center">
+  <i class="bi bi-exclamation-triangle display-4 text-warning"></i>
+  <p class="lead mt-3">{{ message }}</p>
+  <a class="btn btn-primary mx-auto" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block crumb %}Overview{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex gap-2 mb-4 flex-wrap">
+  <span class="conn {{ 'ok' if s.mysql_ok else 'bad' }}"><i class="bi bi-database"></i> MySQL {{ 'connected' if s.mysql_ok else 'unreachable' }}</span>
+  <span class="conn {{ 'ok' if s.mongo_ok else 'bad' }}"><i class="bi bi-leaf"></i> MongoDB {{ 'connected' if s.mongo_ok else 'unreachable' }}</span>
+</div>
+{% if not s.mysql_ok %}<div class="alert alert-danger">MySQL error: {{ s.mysql_error }}</div>{% endif %}
+{% if not s.mongo_ok %}<div class="alert alert-danger">MongoDB error: {{ s.mongo_error }}</div>{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><a class="stat" href="{{ url_for('work_orders.list_orders') }}">
+    <i class="bi bi-clipboard-data"></i><div><span>Work orders</span><strong>{{ s.work_orders }}</strong></div></a></div>
+  <div class="col-sm-6 col-xl-3"><a class="stat" href="{{ url_for('work_orders.list_orders', status='In Progress') }}">
+    <i class="bi bi-arrow-repeat"></i><div><span>In progress</span><strong>{{ s.status_counts.get('In Progress', 0) }}</strong></div></a></div>
+  <div class="col-sm-6 col-xl-3"><a class="stat" href="{{ url_for('customers.list_customers') }}">
+    <i class="bi bi-buildings"></i><div><span>Customers</span><strong>{{ s.customers }}</strong></div></a></div>
+  <div class="col-sm-6 col-xl-3"><a class="stat" href="{{ url_for('inspections.list_inspections', result='Fail') }}">
+    <i class="bi bi-patch-exclamation"></i><div><span>Failed inspections</span><strong>{{ s.failed }} <small>/ {{ s.inspections }}</small></strong></div></a></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card panel">
+      <div class="panel-head"><h2>Upcoming &amp; running work orders</h2><span class="src mysql">MySQL</span></div>
+      <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>#</th><th>Product</th><th>Line</th><th>Date</th><th>Qty</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for w in s.upcoming %}
+          <tr><td class="mono">{{ w.work_order_id }}</td><td>{{ w.product_name }}</td><td>{{ w.line_name }}</td>
+              <td>{{ w.scheduled_date|fmt_date }}</td><td>{{ w.target_quantity }}</td>
+              <td><span class="badge status-{{ w.status|replace(' ', '-')|lower }}">{{ w.status }}</span></td></tr>
+        {% else %}<tr><td colspan="6" class="text-muted text-center py-4">No open work orders.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card panel">
+      <div class="panel-head"><h2>Recent activity</h2><span class="src mongo">MongoDB · activity_logs</span></div>
+      <ul class="activity">
+      {% for log in s.logs %}
+        <li><span class="act act-{{ log.action|lower }}">{{ log.action }}</span>
+          <div><strong>{{ log.entity }}</strong> <span class="mono small">{{ log.entity_id[-8:] }}</span>
+          {% if log.details %}<div class="text-muted small">{{ log.details }}</div>{% endif %}</div>
+          <time>{{ log.timestamp|fmt_date(True) }}</time></li>
+      {% else %}<li class="text-muted">No activity yet.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
