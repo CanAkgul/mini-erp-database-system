@@ -2,7 +2,7 @@
 
 **CS 306 – Database Systems | Sabancı University | Group 41**
 
-A relational database design for a small manufacturing company: production planning, inventory control and order fulfillment, implemented in **MySQL**.
+A relational database design for a small manufacturing company: production planning, inventory control and order fulfillment, implemented in **MySQL**, extended in Part 3 with a **MongoDB** component and a Flask web application that works on both databases.
 
 ## What the system models
 
@@ -30,15 +30,31 @@ Delete and update rules are chosen per relationship: `CASCADE` for dependent row
 
 ## Repository contents
 
-| File | Description |
+| Path | Description |
 |---|---|
-| `schema.sql` | Database creation script (schema only) |
+| `schema.sql` | Phase 2: database creation script (schema only) |
+| `part3/` | Part 3: Flask web application on MySQL + MongoDB (see [`part3/README.md`](part3/README.md)) |
+| `part3/database/mysql_init.sql` | Part 3: full MySQL script, the 13 tables plus sample data for every table |
+| `part3/database/seed_mongo.py` | Part 3: creates and fills the MongoDB collections (`quality_inspections`, `activity_logs`) |
+| `part3/evidence/` | Part 3: screenshots and query results used as test evidence |
 | `docs/CS306_Phase2_Report_Group41.docx` | Phase 2 report |
 | `docs/CS306_Phase2_Project_Description.pdf` | Phase 2 project description |
+| `docs/CS306_Part3_NoSQL_Project_Description.pdf` | Part 3 (NoSQL / MongoDB) project description |
+
+## Part 3: MongoDB web application
+
+One Flask backend serves a single web interface on two databases:
+
+| Database | Name | Used by |
+|---|---|---|
+| MySQL (relational) | `mini_erp_db` | Work Orders page, Customers page, Dashboard |
+| MongoDB (NoSQL) | `mini_erp_nosql` | Quality Inspections page, activity log on the Dashboard |
+
+Quality inspections live in MongoDB because each one has a different number of embedded defects, free-form tags and notes. Each inspection references a MySQL work order by `work_order_id`, and a work order cannot be deleted while inspections still point to it. Every page supports create, read (search and filter), update and delete.
 
 ## How to run
 
-Requires MySQL 8.0 or newer.
+**Phase 2 schema only.** Requires MySQL 8.0 or newer.
 
 ```bash
 mysql -u <user> -p < schema.sql
@@ -46,11 +62,24 @@ mysql -u <user> -p < schema.sql
 
 This creates the `mini_erp_db` database and all 13 tables. In MySQL Workbench, open the file and run it with the lightning-bolt button.
 
+**Part 3 web application.** Requires Python 3.10+, MySQL 8 and MongoDB 6+.
+
+```bash
+cd part3
+pip install -r requirements.txt
+cp .env.example .env                 # then put your own MySQL password and MongoDB URI in .env
+mysql -u root -p < database/mysql_init.sql
+python database/seed_mongo.py
+python app.py                        # open http://127.0.0.1:5000
+```
+
+`.env` is ignored by git, so local passwords stay out of the repository. Full details are in [`part3/README.md`](part3/README.md).
+
 ## Status
 
 - [x] Phase 2: relational schema with keys and constraints
-- [ ] Sample data (`INSERT` statements)
-- [ ] Queries, views and triggers
+- [x] Part 3: sample data for all 13 tables (`part3/database/mysql_init.sql`)
+- [x] Part 3: MongoDB collections and a Flask web app with CRUD on both databases
 
 ## Authors
 

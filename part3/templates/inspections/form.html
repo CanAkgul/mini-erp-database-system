@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New' if is_new else 'Edit' }} inspection{% endblock %}
+{% block crumb %}<a href="{{ url_for('inspections.list_inspections') }}">Quality Inspections</a> / {{ 'New' if is_new else 'Edit' }}{% endblock %}
+{% block heading %}{{ 'New quality inspection' if is_new else 'Edit quality inspection' }}{% endblock %}
+{% block content %}
+<div class="card panel form-panel">
+<form method="post" class="needs-validation" novalidate id="inspForm">
+  <div class="row g-3">
+    <div class="col-md-5">
+      <label class="form-label">Work order <span class="text-muted small">(from MySQL)</span></label>
+      <select class="form-select" name="work_order_id" required>
+        <option value="">Choose a work order…</option>
+        {% for w in work_orders %}<option value="{{ w.work_order_id }}" {% if w.work_order_id|string == insp.work_order_id|string %}selected{% endif %}>#{{ w.work_order_id }} · {{ w.product_name }}</option>{% endfor %}
+      </select>
+      <div class="invalid-feedback">Choose the inspected work order.</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Inspector</label>
+      <input class="form-control" name="inspector" value="{{ insp.inspector }}" minlength="2" maxlength="100" required>
+      <div class="invalid-feedback">Inspector name is required (2–100 chars).</div>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Inspected at</label>
+      <input type="datetime-local" class="form-control" name="inspected_at" value="{{ insp.inspected_at }}" required>
+      <div class="invalid-feedback">Enter date and time.</div>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Sample size</label>
+      <input type="number" class="form-control" name="sample_size" id="sample_size" value="{{ insp.sample_size }}" min="1" max="10000" required>
+      <div class="invalid-feedback">At least 1 unit.</div>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Passed units</label>
+      <input type="number" class="form-control" name="passed_units" id="passed_units" value="{{ insp.passed_units }}" min="0" max="10000" required>
+      <div class="invalid-feedback">0 to sample size.</div>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Result</label>
+      <select class="form-select" name="result" required>
+        {% for r in results %}<option {% if r == insp.result %}selected{% endif %}>{{ r }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" name="rework_required" id="rework" {% if insp.rework_required %}checked{% endif %}>
+        <label class="form-check-label" for="rework">Rework required</label>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label d-flex justify-content-between align-items-center">
+        <span>Defects <span class="text-muted small">(embedded array)</span></span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="addDefect"><i class="bi bi-plus"></i> Add defect</button>
+      </label>
+      <div id="defects">
+        {% for d in insp.defects or [] %}
+        <div class="row g-2 defect-row mb-2">
+          <div class="col-5"><select class="form-select" name="defect_type" required>
+            <option value="">Defect type…</option>{% for t in defect_types %}<option {% if t == d.type %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+          <div class="col-3"><input type="number" class="form-control" name="defect_count" value="{{ d.count }}" min="1" placeholder="Count" required></div>
+          <div class="col-3"><select class="form-select" name="defect_severity" required>{% for s in severities %}<option {% if s == d.severity %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+          <div class="col-1"><button type="button" class="btn btn-light w-100 remove-defect" title="Remove"><i class="bi bi-x-lg"></i></button></div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="text-muted small mb-0" id="noDefects">No defects recorded. Use “Add defect” to add one.</p>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Tags <span class="text-muted small">(comma separated)</span></label>
+      <input class="form-control" name="tags" value="{{ insp.tags }}" placeholder="final, painting">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Notes</label>
+      <textarea class="form-control" name="notes" rows="2" maxlength="1000">{{ insp.notes }}</textarea>
+    </div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn-light" href="{{ url_for('inspections.list_inspections') }}">Cancel</a>
+    <button class="btn btn-primary"><i class="bi bi-check-lg"></i> {{ 'Save inspection' if is_new else 'Save changes' }}</button>
+  </div>
+</form>
+</div>
+
+<template id="defectTemplate">
+  <div class="row g-2 defect-row mb-2">
+    <div class="col-5"><select class="form-select" name="defect_type" required>
+      <option value="">Defect type…</option>{% for t in defect_types %}<option>{{ t }}</option>{% endfor %}</select></div>
+    <div class="col-3"><input type="number" class="form-control" name="defect_count" value="1" min="1" placeholder="Count" required></div>
+    <div class="col-3"><select class="form-select" name="defect_severity" required>{% for s in severities %}<option>{{ s }}</option>{% endfor %}</select></div>
+    <div class="col-1"><button type="button" class="btn btn-light w-100 remove-defect" title="Remove"><i class="bi bi-x-lg"></i></button></div>
+  </div>
+</template>
+{% endblock %}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mini-ERP{% endblock %} · Mini-ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-icon"><i class="bi bi-gear-wide-connected"></i></span>
+      <span><strong>Mini-ERP</strong><small>Production &amp; Orders</small></span>
+    </a>
+    {% set ep = request.endpoint or '' %}
+    <nav class="nav flex-column">
+      <div class="nav-section">Overview</div>
+      <a class="nav-link {% if ep == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+        <i class="bi bi-speedometer2"></i> Dashboard</a>
+      <div class="nav-section">MySQL</div>
+      <a class="nav-link {% if ep.startswith('work_orders') %}active{% endif %}" href="{{ url_for('work_orders.list_orders') }}">
+        <i class="bi bi-clipboard-data"></i> Work Orders</a>
+      <a class="nav-link {% if ep.startswith('customers') %}active{% endif %}" href="{{ url_for('customers.list_customers') }}">
+        <i class="bi bi-buildings"></i> Customers</a>
+      <div class="nav-section">MongoDB</div>
+      <a class="nav-link {% if ep.startswith('inspections') %}active{% endif %}" href="{{ url_for('inspections.list_inspections') }}">
+        <i class="bi bi-patch-check"></i> Quality Inspections</a>
+    </nav>
+    <div class="sidebar-foot">CS306 · Group 41</div>
+  </aside>
+
+  <main class="content">
+    <header class="page-head">
+      <div>
+        <div class="crumb">{% block crumb %}{% endblock %}</div>
+        <h1>{% block heading %}{% endblock %}</h1>
+      </div>
+      <div class="d-flex gap-2">{% block actions %}{% endblock %}</div>
+    </header>
+
+    <div class="flash-area">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show d-flex align-items-start gap-2" role="alert">
+            <i class="bi {{ {'success':'bi-check-circle-fill','danger':'bi-exclamation-octagon-fill','warning':'bi-exclamation-triangle-fill'}.get(category, 'bi-info-circle-fill') }}"></i>
+            <div>{{ msg }}</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<!-- Shared delete confirmation modal -->
+<div class="modal fade" id="confirmDelete" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-trash3 text-danger me-2"></i>Confirm delete</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-1">Are you sure you want to delete <strong id="confirmDeleteName"></strong>?</p>
+        <p class="text-muted small mb-0" id="confirmDeleteNote">This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <form method="post" id="confirmDeleteForm"><button class="btn btn-danger">Yes, delete</button></form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

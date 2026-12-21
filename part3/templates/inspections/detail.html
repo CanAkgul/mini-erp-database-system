@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Inspection{% endblock %}
+{% block crumb %}<a href="{{ url_for('inspections.list_inspections') }}">Quality Inspections</a> / {{ insp._id }}{% endblock %}
+{% block heading %}Inspection of work order #{{ insp.work_order_id }}{% endblock %}
+{% block actions %}<a class="btn btn-outline-primary" href="{{ url_for('inspections.edit', inspection_id=insp._id) }}"><i class="bi bi-pencil"></i> Edit</a>{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card panel p-4">
+      <dl class="mb-0">
+        <dt>Product / line</dt><dd>{{ insp.product_name }} · {{ insp.line_name }}</dd>
+        <dt>Inspector</dt><dd>{{ insp.inspector }}</dd>
+        <dt>Inspected at</dt><dd>{{ insp.inspected_at|fmt_date(True) }}</dd>
+        <dt>Result</dt><dd><span class="badge result-{{ insp.result|lower }}">{{ insp.result }}</span> · {{ insp.passed_units }}/{{ insp.sample_size }} passed ({{ insp.pass_rate }}%)</dd>
+        <dt>Rework required</dt><dd>{{ 'Yes' if insp.rework_required else 'No' }}</dd>
+        <dt>Notes</dt><dd class="mb-0">{{ insp.notes or '-' }}</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card panel">
+      <div class="panel-head"><h2>Stored document</h2><span class="src mongo">MongoDB</span></div>
+      <pre class="json mb-0">{{ doc_json }}</pre>
+    </div>
+  </div>
+</div>
+{% endblock %}

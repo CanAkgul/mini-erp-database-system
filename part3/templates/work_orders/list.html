@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Work Orders{% endblock %}
+{% block crumb %}MySQL · Work_Orders{% endblock %}
+{% block heading %}Work Orders{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ url_for('work_orders.create') }}"><i class="bi bi-plus-lg"></i> New work order</a>{% endblock %}
+{% block content %}
+<form class="card panel filters" method="get">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3"><label class="form-label">Search</label>
+      <input class="form-control" name="q" value="{{ filters.q }}" placeholder="Order # or product name"></div>
+    <div class="col-md-2"><label class="form-label">Status</label>
+      <select class="form-select" name="status"><option value="">All</option>
+        {% for st in statuses %}<option {% if st == filters.status %}selected{% endif %}>{{ st }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">Line</label>
+      <select class="form-select" name="line_id"><option value="">All</option>
+        {% for l in lines %}<option value="{{ l.line_id }}" {% if l.line_id|string == filters.line_id %}selected{% endif %}>{{ l.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">From</label><input type="date" class="form-control" name="date_from" value="{{ filters.date_from }}"></div>
+    <div class="col-md-2"><label class="form-label">To</label><input type="date" class="form-control" name="date_to" value="{{ filters.date_to }}"></div>
+    <div class="col-md-1 d-flex gap-1">
+      <button class="btn btn-dark w-100" title="Apply filters"><i class="bi bi-funnel"></i></button>
+      <a class="btn btn-light" href="{{ url_for('work_orders.list_orders') }}" title="Clear"><i class="bi bi-x-lg"></i></a></div>
+  </div>
+</form>
+
+<div class="card panel">
+  <div class="panel-head"><h2>{{ orders|length }} work order{{ '' if orders|length == 1 else 's' }}</h2><span class="src mysql">MySQL</span></div>
+  <div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>#</th><th>Product</th><th>Production line</th><th>Scheduled</th><th class="text-end">Target qty</th><th>Status</th><th class="text-center">Stoppages</th><th></th></tr></thead>
+    <tbody>
+    {% for w in orders %}
+      <tr>
+        <td class="mono">{{ w.work_order_id }}</td>
+        <td>{{ w.product_name }}</td>
+        <td>{{ w.line_name }}</td>
+        <td>{{ w.scheduled_date|fmt_date }}</td>
+        <td class="text-end">{{ w.target_quantity }}</td>
+        <td><span class="badge status-{{ w.status|replace(' ', '-')|lower }}">{{ w.status }}</span></td>
+        <td class="text-center">{% if w.stoppages %}<span class="badge text-bg-warning">{{ w.stoppages }}</span>{% else %}<span class="text-muted">0</span>{% endif %}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-light" title="Add inspection" href="{{ url_for('inspections.create', work_order_id=w.work_order_id) }}"><i class="bi bi-patch-plus"></i></a>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('work_orders.edit', work_order_id=w.work_order_id) }}"><i class="bi bi-pencil"></i> Edit</a>
+          <button class="btn btn-sm btn-outline-danger" data-delete-url="{{ url_for('work_orders.delete', work_order_id=w.work_order_id) }}"
+                  data-delete-name="work order #{{ w.work_order_id }}"
+                  data-delete-note="{% if w.stoppages %}If no quality inspections reference this order, its {{ w.stoppages }} stoppage log(s) will also be deleted (ON DELETE CASCADE).{% else %}Deletion is blocked if MongoDB quality inspections reference this order.{% endif %}">
+            <i class="bi bi-trash3"></i></button>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="text-center text-muted py-5"><i class="bi bi-search d-block fs-3 mb-2"></i>No work orders match these filters.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New' if is_new else 'Edit' }} work order{% endblock %}
+{% block crumb %}<a href="{{ url_for('work_orders.list_orders') }}">Work Orders</a> / {{ 'New' if is_new else '#' ~ order.work_order_id }}{% endblock %}
+{% block heading %}{{ 'New work order' if is_new else 'Edit work order #' ~ order.work_order_id }}{% endblock %}
+{% block content %}
+<div class="card panel form-panel">
+<form method="post" class="needs-validation" novalidate>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Work order ID</label>
+      <input type="number" class="form-control" name="work_order_id" value="{{ order.work_order_id }}" min="1" required {% if not is_new %}disabled{% endif %}>
+      <div class="invalid-feedback">Enter a positive work order number.</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Scheduled date</label>
+      <input type="date" class="form-control" name="scheduled_date" value="{{ order.scheduled_date }}" required>
+      <div class="invalid-feedback">Pick a date.</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Status</label>
+      <select class="form-select" name="status" required>
+        {% for st in statuses %}<option {% if st == order.status %}selected{% endif %}>{{ st }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Product</label>
+      <select class="form-select" name="product_id" required>
+        <option value="">Choose a product…</option>
+        {% for p in products %}<option value="{{ p.product_id }}" {% if p.product_id|string == order.product_id|string %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+      </select>
+      <div class="invalid-feedback">Choose the product to produce.</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Production line</label>
+      <select class="form-select" name="line_id" required>
+        <option value="">Choose a line…</option>
+        {% for l in lines %}<option value="{{ l.line_id }}" {% if l.line_id|string == order.line_id|string %}selected{% endif %}>{{ l.name }} (capacity {{ l.daily_capacity }}/day)</option>{% endfor %}
+      </select>
+      <div class="invalid-feedback">Choose a production line.</div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Target quantity</label>
+      <input type="number" class="form-control" name="target_quantity" value="{{ order.target_quantity }}" min="1" max="100000" required>
+      <div class="invalid-feedback">Quantity must be between 1 and 100000.</div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn-light" href="{{ url_for('work_orders.list_orders') }}">Cancel</a>
+    <button class="btn btn-primary"><i class="bi bi-check-lg"></i> {{ 'Create work order' if is_new else 'Save changes' }}</button>
+  </div>
+</form>
+</div>
+{% endblock %}

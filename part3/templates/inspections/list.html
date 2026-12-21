@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Quality Inspections{% endblock %}
+{% block crumb %}MongoDB · quality_inspections{% endblock %}
+{% block heading %}Quality Inspections{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{{ url_for('inspections.create') }}"><i class="bi bi-plus-lg"></i> New inspection</a>{% endblock %}
+{% block content %}
+<form class="card panel filters" method="get">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3"><label class="form-label">Search</label>
+      <input class="form-control" name="q" value="{{ filters.q }}" placeholder="Inspector, product, notes, tag"></div>
+    <div class="col-md-2"><label class="form-label">Result</label>
+      <select class="form-select" name="result"><option value="">All</option>
+        {% for r in results %}<option {% if r == filters.result %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">Defect type</label>
+      <select class="form-select" name="defect_type"><option value="">Any</option>
+        {% for d in defect_types %}<option {% if d == filters.defect_type %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">Work order #</label>
+      <input class="form-control" name="work_order_id" value="{{ filters.work_order_id }}" inputmode="numeric"></div>
+    <div class="col-md-2"><label class="form-label">Rework</label>
+      <select class="form-select" name="rework"><option value="">Any</option>
+        <option value="yes" {% if filters.rework == 'yes' %}selected{% endif %}>Required</option>
+        <option value="no" {% if filters.rework == 'no' %}selected{% endif %}>Not required</option></select></div>
+    <div class="col-md-1 d-flex gap-1">
+      <button class="btn btn-dark w-100"><i class="bi bi-funnel"></i></button>
+      <a class="btn btn-light" href="{{ url_for('inspections.list_inspections') }}"><i class="bi bi-x-lg"></i></a></div>
+  </div>
+  {% if mongo_filter %}<div class="mongo-query mt-2"><i class="bi bi-terminal"></i> db.quality_inspections.find(<code>{{ mongo_filter|tojson }}</code>)</div>{% endif %}
+</form>
+
+<div class="card panel">
+  <div class="panel-head"><h2>{{ inspections|length }} inspection{{ '' if inspections|length == 1 else 's' }}</h2><span class="src mongo">MongoDB</span></div>
+  <div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Date</th><th>Work order</th><th>Inspector</th><th>Pass rate</th><th>Result</th><th>Defects</th><th>Tags</th><th></th></tr></thead>
+    <tbody>
+    {% for i in inspections %}
+      <tr>
+        <td class="text-nowrap">{{ i.inspected_at|fmt_date(True) }}</td>
+        <td><span class="mono">#{{ i.work_order_id }}</span><div class="small text-muted">{{ i.product_name }}</div></td>
+        <td>{{ i.inspector }}</td>
+        <td style="min-width:110px">
+          <div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="height:6px">
+            <div class="progress-bar {{ 'bg-success' if i.pass_rate >= 90 else ('bg-warning' if i.pass_rate >= 80 else 'bg-danger') }}" style="width: {{ i.pass_rate }}%"></div></div>
+            <small>{{ i.pass_rate }}%</small></div>
+          <div class="small text-muted">{{ i.passed_units }}/{{ i.sample_size }} units</div></td>
+        <td><span class="badge result-{{ i.result|lower }}">{{ i.result }}</span>{% if i.rework_required %} <i class="bi bi-tools text-warning" title="Rework required"></i>{% endif %}</td>
+        <td>{% for d in i.defects %}<span class="defect sev-{{ d.severity|lower }}">{{ d.type }} ×{{ d.count }}</span>{% else %}<span class="text-muted small">None</span>{% endfor %}</td>
+        <td>{% for t in i.tags %}<span class="tag">{{ t }}</span>{% endfor %}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-light" href="{{ url_for('inspections.detail', inspection_id=i._id) }}" title="View document"><i class="bi bi-braces"></i></a>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('inspections.edit', inspection_id=i._id) }}"><i class="bi bi-pencil"></i> Edit</a>
+          <button class="btn btn-sm btn-outline-danger" data-delete-url="{{ url_for('inspections.delete', inspection_id=i._id) }}"
+                  data-delete-name="the inspection of work order #{{ i.work_order_id }} ({{ i.inspected_at|fmt_date(True) }})"><i class="bi bi-trash3"></i></button>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="text-center text-muted py-5"><i class="bi bi-search d-block fs-3 mb-2"></i>No inspections match these filters.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}
