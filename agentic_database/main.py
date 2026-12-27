@@ -16,7 +16,7 @@ load_dotenv()  # optional: reads a local .env file if there is one
 
 # --- OpenRouter ---
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "YOUR_OPENROUTER_API_KEY")
-MODEL_NAME = "nvidia/nemotron-3-ultra-550b-a55b:free"
+MODEL_NAME = "google/gemma-4-31b-it:free"
 
 # --- MySQL (use the read-only account, never root) ---
 DB_HOST = os.getenv("DB_HOST", "localhost")

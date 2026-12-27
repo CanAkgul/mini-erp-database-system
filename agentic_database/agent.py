@@ -60,7 +60,11 @@ class SqlAgent:
             raise AgentError("The AI model is busy or the usage limit was reached. "
                              "Wait a moment and try again.") from error
         except openai.NotFoundError as error:
-            raise AgentError(f"The model '{self.model}' is not available on OpenRouter. "
+            # OpenRouter also answers 404 when the model exists but no provider can
+            # serve it, so its own explanation is shown as well.
+            detail = error.body.get("message") if isinstance(error.body, dict) else None
+            raise AgentError(f"The model '{self.model}' is not available on OpenRouter"
+                             f"{f' ({detail})' if detail else ''}. "
                              "Check MODEL_NAME in the settings.") from error
         except openai.APITimeoutError as error:
             raise AgentError("The AI model took too long to answer. Try again.") from error
