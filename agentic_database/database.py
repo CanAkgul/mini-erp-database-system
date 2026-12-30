@@ -82,7 +82,9 @@ def as_text(value):
 
 def to_json(value):
     """Convert a MySQL value into something JSON can carry."""
-    if isinstance(value, (Decimal, date, datetime, clock_time, timedelta)):
+    if isinstance(value, Decimal):
+        return format(value, "f")  # str() would show a zero as 0E-8
+    if isinstance(value, (date, datetime, clock_time, timedelta)):
         return str(value)
     if isinstance(value, (set, frozenset)):
         return ",".join(sorted(value))
