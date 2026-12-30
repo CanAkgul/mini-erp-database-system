@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Assistant · Mini-ERP</title>
+  <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon"><i class="bi bi-database-gear"></i></span>
+      <span><strong>SQL Assistant</strong><small>Mini-ERP</small></span>
+    </div>
+    <div class="side-title">Connection</div>
+    <div id="connection" class="connection">Checking...</div>
+    <div class="side-title">Model</div>
+    <div class="connection text-break">{{ model }}</div>
+    <div class="side-title">Tables in {{ db_name }}</div>
+    <div id="tables" class="tables"></div>
+    <div class="side-foot">CS306 · Group 41</div>
+  </aside>
+
+  <main class="content">
+    <form id="questionForm" class="panel">
+      <label class="panel-title" for="question">Ask a question about the database</label>
+      <div class="d-flex gap-2 align-items-start">
+        <textarea id="question" class="form-control" rows="2" maxlength="2000"
+                  placeholder="e.g. How many work orders does each production line have?"></textarea>
+        <button id="generateButton" class="btn btn-amber" type="submit">
+          <i class="bi bi-stars"></i> Generate SQL</button>
+      </div>
+      <div id="agentInfo" class="info" role="status"></div>
+    </form>
+
+    <section class="panel">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <label class="panel-title mb-0" for="sql">SQL editor</label>
+        <span class="hint">Review or edit the query, or write your own. Nothing runs until you click Run.</span>
+      </div>
+      <textarea id="sql" class="form-control editor" rows="9" spellcheck="false"
+                placeholder="SELECT ..."></textarea>
+      <div class="d-flex justify-content-end gap-2 mt-2">
+        <button id="clearButton" class="btn btn-light" type="button">Clear</button>
+        <button id="runButton" class="btn btn-navy" type="button">
+          <i class="bi bi-play-fill"></i> Run</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="panel-title mb-0">Results</h2>
+        <span id="rowCount" class="hint"></span>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
